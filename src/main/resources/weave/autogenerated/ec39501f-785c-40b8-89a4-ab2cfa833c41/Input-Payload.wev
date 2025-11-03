@@ -1,0 +1,11 @@
+%dw 2.0
+
+type auto_ec39501f_785c_40b8_89a4_ab2cfa833c41_Input_Payload = {
+  htmlBody: String, 
+  subject: String, 
+  studentName: String, 
+  rollNo: String, 
+  emailId: String, 
+  _?: Any
+}
+

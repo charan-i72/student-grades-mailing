@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="mule-email-notification-s-api-impl-test-suite.xml" />
+	<munit:test name="post-send-mail-sub-flowTest" doc:id="8d297e55-54cf-4cc3-aac5-5c8067f4e0fe" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="4a10c511-5f99-46d2-b491-ead612fae6db" processor="email:send">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="Send mail to respective student" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="f6ad0c63-5149-4855-b9d0-f0ba8120091e" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[{&#10;  &quot;rollNo&quot;: &quot;21CSE1001&quot;,&#10;  &quot;studentName&quot;: &quot;Alice&quot;,&#10;  &quot;emailId&quot;: &quot;alice@example.com&quot;,&#10;  &quot;branch&quot;: &quot;CSE&quot;,&#10;  &quot;semester&quot;: &quot;1-1&quot;,&#10;  &quot;grade&quot;: &quot;A&quot;,&#10;  &quot;finalResult&quot;: &quot;Pass&quot;,&#10;  &quot;subject&quot;: &quot;Result_Alice_21CSE1001&quot;,&#10;  &quot;htmlBody&quot;: &quot;&lt;html&gt;&lt;body&gt;&lt;h3&gt;Dear Alice,&lt;/h3&gt;&lt;p&gt;Your academic results are as follows:&lt;/p&gt;&lt;table border='1' cellpadding='6' cellspacing='0'&gt;&lt;tr&gt;&lt;th&gt;Roll No&lt;/th&gt;&lt;th&gt;Student Name&lt;/th&gt;&lt;th&gt;Branch&lt;/th&gt;&lt;th&gt;Semester&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;Final Result&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;21CSE1001&lt;/td&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;CSE&lt;/td&gt;&lt;td&gt;1-1&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;Pass&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Regards,&lt;br/&gt;Examination Cell&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&quot;&#10;}]" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="eddcf619-5420-4f10-88fd-78461c2a49a5" >
+				<munit:payload value="#[{&#10;  &quot;rollNo&quot;: &quot;21CSE1001&quot;,&#10;  &quot;studentName&quot;: &quot;Alice&quot;,&#10;  &quot;emailId&quot;: &quot;alice@example.com&quot;,&#10;  &quot;branch&quot;: &quot;CSE&quot;,&#10;  &quot;semester&quot;: &quot;1-1&quot;,&#10;  &quot;grade&quot;: &quot;A&quot;,&#10;  &quot;finalResult&quot;: &quot;Pass&quot;,&#10;  &quot;subject&quot;: &quot;Result_Alice_21CSE1001&quot;,&#10;  &quot;htmlBody&quot;: &quot;&lt;html&gt;&lt;body&gt;&lt;h3&gt;Dear Alice,&lt;/h3&gt;&lt;p&gt;Your academic results are as follows:&lt;/p&gt;&lt;table border='1' cellpadding='6' cellspacing='0'&gt;&lt;tr&gt;&lt;th&gt;Roll No&lt;/th&gt;&lt;th&gt;Student Name&lt;/th&gt;&lt;th&gt;Branch&lt;/th&gt;&lt;th&gt;Semester&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;Final Result&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;21CSE1001&lt;/td&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;CSE&lt;/td&gt;&lt;td&gt;1-1&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;Pass&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Regards,&lt;br/&gt;Examination Cell&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&quot;&#10;}]" />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to post-send-mail-sub-flow" doc:id="e313f4b0-e5e2-466b-85b7-ad8caa5720f0" name="post:\send:application\json:mule-email-notification-s-api-config"/>
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-send-mail-sub-flowTest1" doc:id="7aebcfbd-4802-4dfb-9c64-83750cc31c64" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when api kit" doc:id="86b30fad-8eaa-46ce-bf78-3af0a38ec3e6" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-email-notification-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[{&#10;  &quot;rollNo&quot;: &quot;21CSE1001&quot;,&#10;  &quot;studentName&quot;: &quot;Alice&quot;,&#10;  &quot;emailId&quot;: &quot;alice@example.com&quot;,&#10;  &quot;branch&quot;: &quot;CSE&quot;,&#10;  &quot;semester&quot;: &quot;1-1&quot;,&#10;  &quot;grade&quot;: &quot;A&quot;,&#10;  &quot;finalResult&quot;: &quot;Pass&quot;,&#10;  &quot;subject&quot;: &quot;Result_Alice_21CSE1001&quot;,&#10;  &quot;htmlBody&quot;: &quot;&lt;html&gt;&lt;body&gt;&lt;h3&gt;Dear Alice,&lt;/h3&gt;&lt;p&gt;Your academic results are as follows:&lt;/p&gt;&lt;table border='1' cellpadding='6' cellspacing='0'&gt;&lt;tr&gt;&lt;th&gt;Roll No&lt;/th&gt;&lt;th&gt;Student Name&lt;/th&gt;&lt;th&gt;Branch&lt;/th&gt;&lt;th&gt;Semester&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;Final Result&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;21CSE1001&lt;/td&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;CSE&lt;/td&gt;&lt;td&gt;1-1&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;Pass&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Regards,&lt;br/&gt;Examination Cell&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&quot;&#10;}]" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="3881444c-c017-4916-8b81-c6655c6f72cf" >
+				<munit:payload value="#[{&#10;  &quot;rollNo&quot;: &quot;21CSE1001&quot;,&#10;  &quot;studentName&quot;: &quot;Alice&quot;,&#10;  &quot;emailId&quot;: &quot;alice@example.com&quot;,&#10;  &quot;branch&quot;: &quot;CSE&quot;,&#10;  &quot;semester&quot;: &quot;1-1&quot;,&#10;  &quot;grade&quot;: &quot;A&quot;,&#10;  &quot;finalResult&quot;: &quot;Pass&quot;,&#10;  &quot;subject&quot;: &quot;Result_Alice_21CSE1001&quot;,&#10;  &quot;htmlBody&quot;: &quot;&lt;html&gt;&lt;body&gt;&lt;h3&gt;Dear Alice,&lt;/h3&gt;&lt;p&gt;Your academic results are as follows:&lt;/p&gt;&lt;table border='1' cellpadding='6' cellspacing='0'&gt;&lt;tr&gt;&lt;th&gt;Roll No&lt;/th&gt;&lt;th&gt;Student Name&lt;/th&gt;&lt;th&gt;Branch&lt;/th&gt;&lt;th&gt;Semester&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;Final Result&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;21CSE1001&lt;/td&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;CSE&lt;/td&gt;&lt;td&gt;1-1&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;Pass&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Regards,&lt;br/&gt;Examination Cell&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&quot;&#10;}]" />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to post-send-mail-sub-flow" doc:id="46b41180-035e-47ac-8249-bacdb0f017dd" name="mule-email-notification-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-send-mail-sub-flowTest2" doc:id="ea5ba50d-2eaa-439a-97e0-63dd44c147c4" description="Test" expectedErrorType="APIKIT:BAD_REQUEST">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error(APIKIT:BAD_REQUEST)" doc:id="80061dfb-a78e-4f6a-ab86-75b4a0119e5a" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-email-notification-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[{&#10;  &quot;rollNo&quot;: &quot;21CSE1001&quot;,&#10;  &quot;studentName&quot;: &quot;Alice&quot;,&#10;  &quot;emailId&quot;: &quot;alice@example.com&quot;,&#10;  &quot;branch&quot;: &quot;CSE&quot;,&#10;  &quot;semester&quot;: &quot;1-1&quot;,&#10;  &quot;grade&quot;: &quot;A&quot;,&#10;  &quot;finalResult&quot;: &quot;Pass&quot;,&#10;  &quot;subject&quot;: &quot;Result_Alice_21CSE1001&quot;,&#10;  &quot;htmlBody&quot;: &quot;&lt;html&gt;&lt;body&gt;&lt;h3&gt;Dear Alice,&lt;/h3&gt;&lt;p&gt;Your academic results are as follows:&lt;/p&gt;&lt;table border='1' cellpadding='6' cellspacing='0'&gt;&lt;tr&gt;&lt;th&gt;Roll No&lt;/th&gt;&lt;th&gt;Student Name&lt;/th&gt;&lt;th&gt;Branch&lt;/th&gt;&lt;th&gt;Semester&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;Final Result&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;21CSE1001&lt;/td&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;CSE&lt;/td&gt;&lt;td&gt;1-1&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;Pass&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Regards,&lt;br/&gt;Examination Cell&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&quot;&#10;}]" />
+					<munit-tools:error typeId="APIKIT:BAD_REQUEST" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-send-mail-sub-flow" doc:id="97b21982-f1ad-49a0-bf62-44eb229c9aaa" name="mule-email-notification-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-send-mail-sub-flowTest3" doc:id="13e52591-96c6-4fd6-99e5-6f02e107f589" description="Test" expectedErrorType="APIKIT:NOT_FOUND" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error(APIKIT:NOT_FOUND)" doc:id="70a4045f-1479-41be-aac3-aeef442f3279" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-email-notification-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[{&#10;  &quot;rollNo&quot;: &quot;21CSE1001&quot;,&#10;  &quot;studentName&quot;: &quot;Alice&quot;,&#10;  &quot;emailId&quot;: &quot;alice@example.com&quot;,&#10;  &quot;branch&quot;: &quot;CSE&quot;,&#10;  &quot;semester&quot;: &quot;1-1&quot;,&#10;  &quot;grade&quot;: &quot;A&quot;,&#10;  &quot;finalResult&quot;: &quot;Pass&quot;,&#10;  &quot;subject&quot;: &quot;Result_Alice_21CSE1001&quot;,&#10;  &quot;htmlBody&quot;: &quot;&lt;html&gt;&lt;body&gt;&lt;h3&gt;Dear Alice,&lt;/h3&gt;&lt;p&gt;Your academic results are as follows:&lt;/p&gt;&lt;table border='1' cellpadding='6' cellspacing='0'&gt;&lt;tr&gt;&lt;th&gt;Roll No&lt;/th&gt;&lt;th&gt;Student Name&lt;/th&gt;&lt;th&gt;Branch&lt;/th&gt;&lt;th&gt;Semester&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;Final Result&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;21CSE1001&lt;/td&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;CSE&lt;/td&gt;&lt;td&gt;1-1&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;Pass&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Regards,&lt;br/&gt;Examination Cell&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&quot;&#10;}]" />
+					<munit-tools:error typeId="APIKIT:NOT_FOUND" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-send-mail-sub-flow" doc:id="37ff5ce0-0c25-49b4-863a-e1cf68600f7f" name="mule-email-notification-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-send-mail-sub-flowTest4" doc:id="a38121cf-106d-49fc-8a55-f34d206333a2" description="Test" expectedErrorType="APIKIT:METHOD_NOT_ALLOWED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error(APIKIT:METHOD_NOT_ALLOWED)" doc:id="b9a6c840-3c67-4d28-a714-8a3af9bd7695" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-email-notification-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[{&#10;  &quot;rollNo&quot;: &quot;21CSE1001&quot;,&#10;  &quot;studentName&quot;: &quot;Alice&quot;,&#10;  &quot;emailId&quot;: &quot;alice@example.com&quot;,&#10;  &quot;branch&quot;: &quot;CSE&quot;,&#10;  &quot;semester&quot;: &quot;1-1&quot;,&#10;  &quot;grade&quot;: &quot;A&quot;,&#10;  &quot;finalResult&quot;: &quot;Pass&quot;,&#10;  &quot;subject&quot;: &quot;Result_Alice_21CSE1001&quot;,&#10;  &quot;htmlBody&quot;: &quot;&lt;html&gt;&lt;body&gt;&lt;h3&gt;Dear Alice,&lt;/h3&gt;&lt;p&gt;Your academic results are as follows:&lt;/p&gt;&lt;table border='1' cellpadding='6' cellspacing='0'&gt;&lt;tr&gt;&lt;th&gt;Roll No&lt;/th&gt;&lt;th&gt;Student Name&lt;/th&gt;&lt;th&gt;Branch&lt;/th&gt;&lt;th&gt;Semester&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;Final Result&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;21CSE1001&lt;/td&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;CSE&lt;/td&gt;&lt;td&gt;1-1&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;Pass&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Regards,&lt;br/&gt;Examination Cell&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&quot;&#10;}]" />
+					<munit-tools:error typeId="APIKIT:METHOD_NOT_ALLOWED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-send-mail-sub-flow" doc:id="ee80b566-822d-4955-b58b-b7134bbf902c" name="mule-email-notification-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-send-mail-sub-flowTest5" doc:id="bb60f97e-6907-4d84-9775-80ac9368d80c" description="Test" expectedErrorType="APIKIT:NOT_ACCEPTABLE" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error(APIKIT:NOT_ACCEPTABLE)" doc:id="0e39ab47-5b06-4c66-82a1-03fbb04b3a21" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-email-notification-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[{&#10;  &quot;rollNo&quot;: &quot;21CSE1001&quot;,&#10;  &quot;studentName&quot;: &quot;Alice&quot;,&#10;  &quot;emailId&quot;: &quot;alice@example.com&quot;,&#10;  &quot;branch&quot;: &quot;CSE&quot;,&#10;  &quot;semester&quot;: &quot;1-1&quot;,&#10;  &quot;grade&quot;: &quot;A&quot;,&#10;  &quot;finalResult&quot;: &quot;Pass&quot;,&#10;  &quot;subject&quot;: &quot;Result_Alice_21CSE1001&quot;,&#10;  &quot;htmlBody&quot;: &quot;&lt;html&gt;&lt;body&gt;&lt;h3&gt;Dear Alice,&lt;/h3&gt;&lt;p&gt;Your academic results are as follows:&lt;/p&gt;&lt;table border='1' cellpadding='6' cellspacing='0'&gt;&lt;tr&gt;&lt;th&gt;Roll No&lt;/th&gt;&lt;th&gt;Student Name&lt;/th&gt;&lt;th&gt;Branch&lt;/th&gt;&lt;th&gt;Semester&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;Final Result&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;21CSE1001&lt;/td&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;CSE&lt;/td&gt;&lt;td&gt;1-1&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;Pass&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Regards,&lt;br/&gt;Examination Cell&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&quot;&#10;}]" />
+					<munit-tools:error typeId="APIKIT:NOT_ACCEPTABLE" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-send-mail-sub-flow" doc:id="dac41657-0f86-48ef-a177-b5eeb0f51e9a" name="mule-email-notification-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-send-mail-sub-flowTest6" doc:id="ea106ed4-37bd-484c-b337-0d079ec934e2" description="Test" expectedErrorType="APIKIT:UNSUPPORTED_MEDIA_TYPE" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error(APIKIT:UNSUPPORTED_MEDIA_TYPE)" doc:id="90e43ec2-d7f3-414b-9515-15ee7f106ef7" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-email-notification-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[{&#10;  &quot;rollNo&quot;: &quot;21CSE1001&quot;,&#10;  &quot;studentName&quot;: &quot;Alice&quot;,&#10;  &quot;emailId&quot;: &quot;alice@example.com&quot;,&#10;  &quot;branch&quot;: &quot;CSE&quot;,&#10;  &quot;semester&quot;: &quot;1-1&quot;,&#10;  &quot;grade&quot;: &quot;A&quot;,&#10;  &quot;finalResult&quot;: &quot;Pass&quot;,&#10;  &quot;subject&quot;: &quot;Result_Alice_21CSE1001&quot;,&#10;  &quot;htmlBody&quot;: &quot;&lt;html&gt;&lt;body&gt;&lt;h3&gt;Dear Alice,&lt;/h3&gt;&lt;p&gt;Your academic results are as follows:&lt;/p&gt;&lt;table border='1' cellpadding='6' cellspacing='0'&gt;&lt;tr&gt;&lt;th&gt;Roll No&lt;/th&gt;&lt;th&gt;Student Name&lt;/th&gt;&lt;th&gt;Branch&lt;/th&gt;&lt;th&gt;Semester&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;Final Result&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;21CSE1001&lt;/td&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;CSE&lt;/td&gt;&lt;td&gt;1-1&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;Pass&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Regards,&lt;br/&gt;Examination Cell&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&quot;&#10;}]" />
+					<munit-tools:error typeId="APIKIT:UNSUPPORTED_MEDIA_TYPE" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-send-mail-sub-flow" doc:id="4da25823-0bfc-44ec-aa17-819da47dccd2" name="mule-email-notification-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-send-mail-sub-flowTest7" doc:id="0a0a4759-dd35-4f62-af87-2b9d6f814cb3" description="Test" expectedErrorType="APIKIT:NOT_IMPLEMENTED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error(APIKIT:NOT_IMPLEMENTED)" doc:id="964062c7-aebe-4353-ab9e-dbe650ac0553" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-email-notification-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[{&#10;  &quot;rollNo&quot;: &quot;21CSE1001&quot;,&#10;  &quot;studentName&quot;: &quot;Alice&quot;,&#10;  &quot;emailId&quot;: &quot;alice@example.com&quot;,&#10;  &quot;branch&quot;: &quot;CSE&quot;,&#10;  &quot;semester&quot;: &quot;1-1&quot;,&#10;  &quot;grade&quot;: &quot;A&quot;,&#10;  &quot;finalResult&quot;: &quot;Pass&quot;,&#10;  &quot;subject&quot;: &quot;Result_Alice_21CSE1001&quot;,&#10;  &quot;htmlBody&quot;: &quot;&lt;html&gt;&lt;body&gt;&lt;h3&gt;Dear Alice,&lt;/h3&gt;&lt;p&gt;Your academic results are as follows:&lt;/p&gt;&lt;table border='1' cellpadding='6' cellspacing='0'&gt;&lt;tr&gt;&lt;th&gt;Roll No&lt;/th&gt;&lt;th&gt;Student Name&lt;/th&gt;&lt;th&gt;Branch&lt;/th&gt;&lt;th&gt;Semester&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;Final Result&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;21CSE1001&lt;/td&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;CSE&lt;/td&gt;&lt;td&gt;1-1&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;Pass&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Regards,&lt;br/&gt;Examination Cell&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&quot;&#10;}]" />
+					<munit-tools:error typeId="APIKIT:NOT_IMPLEMENTED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-send-mail-sub-flow" doc:id="ab833f1e-69d7-4686-9e8b-c95f1a6525be" name="mule-email-notification-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-send-mail-sub-flowTest8" doc:id="7281993a-bb04-4554-8237-5ef1965e33e0" description="Test" expectedErrorType="EMAIL:CONNECTIVITY" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error(EMAIL:CONNECTIVITY)" doc:id="f5275970-2c13-4ea7-82a8-35dcea77731b" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-email-notification-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[{&#10;  &quot;rollNo&quot;: &quot;21CSE1001&quot;,&#10;  &quot;studentName&quot;: &quot;Alice&quot;,&#10;  &quot;emailId&quot;: &quot;alice@example.com&quot;,&#10;  &quot;branch&quot;: &quot;CSE&quot;,&#10;  &quot;semester&quot;: &quot;1-1&quot;,&#10;  &quot;grade&quot;: &quot;A&quot;,&#10;  &quot;finalResult&quot;: &quot;Pass&quot;,&#10;  &quot;subject&quot;: &quot;Result_Alice_21CSE1001&quot;,&#10;  &quot;htmlBody&quot;: &quot;&lt;html&gt;&lt;body&gt;&lt;h3&gt;Dear Alice,&lt;/h3&gt;&lt;p&gt;Your academic results are as follows:&lt;/p&gt;&lt;table border='1' cellpadding='6' cellspacing='0'&gt;&lt;tr&gt;&lt;th&gt;Roll No&lt;/th&gt;&lt;th&gt;Student Name&lt;/th&gt;&lt;th&gt;Branch&lt;/th&gt;&lt;th&gt;Semester&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;Final Result&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;21CSE1001&lt;/td&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;CSE&lt;/td&gt;&lt;td&gt;1-1&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;Pass&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Regards,&lt;br/&gt;Examination Cell&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&quot;&#10;}]" />
+					<munit-tools:error typeId="EMAIL:CONNECTIVITY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-send-mail-sub-flow" doc:id="de5ade0f-9d68-4635-b9c5-475f9fb54873" name="mule-email-notification-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-send-mail-sub-flowTest9" doc:id="8884dca0-5a44-4355-aff2-ee22011c4fb7" description="Test" expectedErrorType="EMAIL:SEND" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error(EMAIL:SEND)" doc:id="d5beaebb-5f78-40db-b34d-46daeb6d8889" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-email-notification-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[{&#10;  &quot;rollNo&quot;: &quot;21CSE1001&quot;,&#10;  &quot;studentName&quot;: &quot;Alice&quot;,&#10;  &quot;emailId&quot;: &quot;alice@example.com&quot;,&#10;  &quot;branch&quot;: &quot;CSE&quot;,&#10;  &quot;semester&quot;: &quot;1-1&quot;,&#10;  &quot;grade&quot;: &quot;A&quot;,&#10;  &quot;finalResult&quot;: &quot;Pass&quot;,&#10;  &quot;subject&quot;: &quot;Result_Alice_21CSE1001&quot;,&#10;  &quot;htmlBody&quot;: &quot;&lt;html&gt;&lt;body&gt;&lt;h3&gt;Dear Alice,&lt;/h3&gt;&lt;p&gt;Your academic results are as follows:&lt;/p&gt;&lt;table border='1' cellpadding='6' cellspacing='0'&gt;&lt;tr&gt;&lt;th&gt;Roll No&lt;/th&gt;&lt;th&gt;Student Name&lt;/th&gt;&lt;th&gt;Branch&lt;/th&gt;&lt;th&gt;Semester&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;Final Result&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;21CSE1001&lt;/td&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;CSE&lt;/td&gt;&lt;td&gt;1-1&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;Pass&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Regards,&lt;br/&gt;Examination Cell&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&quot;&#10;}]" />
+					<munit-tools:error typeId="EMAIL:SEND" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-send-mail-sub-flow" doc:id="19dbb8dc-3005-492d-a8e4-804a2f7e41ba" name="mule-email-notification-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-send-mail-sub-flowTest10" doc:id="1c62fe9a-755e-4eae-ada4-104b1a6836cc" description="Test" expectedErrorType="EMAIL:RETRY_EXHAUSTED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error(EMAIL:RETRY_EXHAUSTED)" doc:id="56c1bc82-de4a-4ab9-8686-4bdce3e953ac" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-email-notification-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[{&#10;  &quot;rollNo&quot;: &quot;21CSE1001&quot;,&#10;  &quot;studentName&quot;: &quot;Alice&quot;,&#10;  &quot;emailId&quot;: &quot;alice@example.com&quot;,&#10;  &quot;branch&quot;: &quot;CSE&quot;,&#10;  &quot;semester&quot;: &quot;1-1&quot;,&#10;  &quot;grade&quot;: &quot;A&quot;,&#10;  &quot;finalResult&quot;: &quot;Pass&quot;,&#10;  &quot;subject&quot;: &quot;Result_Alice_21CSE1001&quot;,&#10;  &quot;htmlBody&quot;: &quot;&lt;html&gt;&lt;body&gt;&lt;h3&gt;Dear Alice,&lt;/h3&gt;&lt;p&gt;Your academic results are as follows:&lt;/p&gt;&lt;table border='1' cellpadding='6' cellspacing='0'&gt;&lt;tr&gt;&lt;th&gt;Roll No&lt;/th&gt;&lt;th&gt;Student Name&lt;/th&gt;&lt;th&gt;Branch&lt;/th&gt;&lt;th&gt;Semester&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;Final Result&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;21CSE1001&lt;/td&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;CSE&lt;/td&gt;&lt;td&gt;1-1&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;Pass&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Regards,&lt;br/&gt;Examination Cell&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&quot;&#10;}]" />
+					<munit-tools:error typeId="EMAIL:RETRY_EXHAUSTED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-send-mail-sub-flow" doc:id="9aed8989-db68-452c-bf9e-5c3de0a47309" name="mule-email-notification-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-send-mail-sub-flowTest11" doc:id="9979b49e-4860-4f15-bff8-beb06f72b448" description="Test" expectedErrorType="ANY" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error(ANY)" doc:id="8e99a659-20e0-4034-b3ea-b0a4748a8b2a" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-email-notification-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[{&#10;  &quot;rollNo&quot;: &quot;21CSE1001&quot;,&#10;  &quot;studentName&quot;: &quot;Alice&quot;,&#10;  &quot;emailId&quot;: &quot;alice@example.com&quot;,&#10;  &quot;branch&quot;: &quot;CSE&quot;,&#10;  &quot;semester&quot;: &quot;1-1&quot;,&#10;  &quot;grade&quot;: &quot;A&quot;,&#10;  &quot;finalResult&quot;: &quot;Pass&quot;,&#10;  &quot;subject&quot;: &quot;Result_Alice_21CSE1001&quot;,&#10;  &quot;htmlBody&quot;: &quot;&lt;html&gt;&lt;body&gt;&lt;h3&gt;Dear Alice,&lt;/h3&gt;&lt;p&gt;Your academic results are as follows:&lt;/p&gt;&lt;table border='1' cellpadding='6' cellspacing='0'&gt;&lt;tr&gt;&lt;th&gt;Roll No&lt;/th&gt;&lt;th&gt;Student Name&lt;/th&gt;&lt;th&gt;Branch&lt;/th&gt;&lt;th&gt;Semester&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;Final Result&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;21CSE1001&lt;/td&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;CSE&lt;/td&gt;&lt;td&gt;1-1&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;Pass&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;Regards,&lt;br/&gt;Examination Cell&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;&quot;&#10;}]" />
+					<munit-tools:error typeId="ANY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-send-mail-sub-flow" doc:id="98060a5d-a6d5-464b-b30e-c91d82beb107" name="mule-email-notification-s-api-main" />
+		</munit:execution>
+	</munit:test>
+
+
+</mule>

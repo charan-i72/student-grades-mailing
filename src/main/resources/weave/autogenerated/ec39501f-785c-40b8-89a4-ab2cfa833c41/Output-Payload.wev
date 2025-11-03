@@ -1,0 +1,10 @@
+%dw 2.0
+
+type auto_ec39501f_785c_40b8_89a4_ab2cfa833c41_Output_Payload = {
+  rollNo: String, 
+  emailId: String, 
+  message?: String, 
+  status: String, 
+  _?: Any
+}
+

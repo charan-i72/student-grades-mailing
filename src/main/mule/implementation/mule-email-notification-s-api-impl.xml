@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:email="http://www.mulesoft.org/schema/mule/email"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/email http://www.mulesoft.org/schema/mule/email/current/mule-email.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="post-send-mail-sub-flow" doc:id="ec39501f-785c-40b8-89a4-ab2cfa833c41" >
+		<logger level="INFO" doc:name="sub-flow started" doc:id="00288e85-dca3-4f29-8513-fe903980c3b5" message='sub-flow "post-send-mail-sub-flow" started'/>
+		<parse-template doc:name="Parse Template for html" doc:id="52af74b9-cd13-4484-a3c3-1c04df4c2c02" outputMimeType="text/html" target="htmlBody" targetValue="#[payload]">
+			<content >&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;body style=&quot;font-family: Arial, sans-serif;&quot;&gt;
+    &lt;h3&gt;Dear #[payload.studentName],&lt;/h3&gt;
+    &lt;p&gt;Your academic results are as follows:&lt;/p&gt;
+    &lt;table border=&quot;1&quot; cellpadding=&quot;6&quot; cellspacing=&quot;0&quot; style=&quot;border-collapse:collapse;&quot;&gt;
+      &lt;thead style=&quot;background-color:#f2f2f2;&quot;&gt;
+        &lt;tr&gt;
+          &lt;th&gt;Roll No&lt;/th&gt;
+          &lt;th&gt;Student Name&lt;/th&gt;
+          &lt;th&gt;Branch&lt;/th&gt;
+          &lt;th&gt;Semester&lt;/th&gt;
+          &lt;th&gt;Grade&lt;/th&gt;
+          &lt;th&gt;Final Result&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td&gt;#[payload.rollNo]&lt;/td&gt;
+          &lt;td&gt;#[payload.studentName]&lt;/td&gt;
+          &lt;td&gt;#[payload.branch]&lt;/td&gt;
+          &lt;td&gt;#[payload.semester]&lt;/td&gt;
+          &lt;td&gt;#[payload.grade]&lt;/td&gt;
+          &lt;td&gt;#[payload.finalResult]&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;p&gt;Regards,&lt;br/&gt;Examination Cell&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+
+</content>
+		</parse-template>
+		<email:send doc:name="Send mail to respective student" doc:id="f6ad0c63-5149-4855-b9d0-f0ba8120091e" config-ref="Email_SMTP" fromAddress="kagulacharanyadavv@gmail.com" toAddresses="#[[payload.emailId]]" subject="#[payload.subject]">
+			<email:body contentType="text/html">
+				<email:content ><![CDATA[#[vars.htmlBody]]]></email:content>
+			</email:body>
+		</email:send>
+		<ee:transform doc:name="response" doc:id="296c259a-6a0a-4b3a-ae52-8564d5fc94c0" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	rollNo: payload.rollNo,
+	studentName: payload.studentName
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="DEBUG" doc:name="sub-flow ended" doc:id="d5cacbb2-82b3-42d6-95e6-0ad1f45216fa" message='#[payload]'/>
+	</sub-flow>
+</mule>
