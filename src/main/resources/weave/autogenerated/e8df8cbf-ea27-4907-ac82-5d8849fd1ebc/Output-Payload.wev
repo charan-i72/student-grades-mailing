@@ -1,0 +1,19 @@
+%dw 2.0
+
+type auto_e8df8cbf_ea27_4907_ac82_5d8849fd1ebc_Output_Payload = {
+  college: String, 
+  university: String, 
+  batchCode: String, 
+  sentTimestamp?: String, 
+  errorMessage?: String, 
+  rollNo: String, 
+  emailId: String, 
+  sentNotification: String, 
+  branch: String, 
+  studentName: String, 
+  grade: String, 
+  semester: String, 
+  finalResult: String, 
+  _?: Any
+}
+

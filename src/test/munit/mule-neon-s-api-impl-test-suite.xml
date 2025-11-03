@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="mule-neon-s-api-impl-test-suite.xml" />
+	<munit:test name="post-records-sub-flowTest" doc:id="57971cc6-9ed0-46ae-bca7-fe3cc9ad4f23" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock DbInsert" doc:id="3686c9be-80ec-43b8-a89f-5cefd4f08f72" processor="db:insert">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="Insert into DB" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="006bb6ab-8a5c-4366-a735-32606fd8aef7" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#[{&#10;  "generatedKeys": {&#10;    &#10;  },&#10;  "affectedRows": 1&#10;}]' mediaType="application/json" encoding="UTF-8" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="1601caa1-5d6f-44e7-a311-abaea630c26f" >
+				<munit:payload value='#[{&#10;  "rollNo": "21EEE112",&#10;  "studentName": "Mahesh Babu",&#10;  "emailId": "bob1@example.com",&#10;  "university": "UnivA",&#10;  "college": "ColA",&#10;  "batchCode": "BATCH2025",&#10;  "branch": "EEE",&#10;  "semester": "2-1",&#10;  "grade": "B",&#10;  "finalResult": "Pass",&#10;  "sentNotification": "Y"&#10;}]' />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to post-records-sub-flow" doc:id="d0e9c943-2878-48d2-8168-0d9ddbbc4eaa" name="post:\records:application\json:mule-neon-s-api-config"/>
+		</munit:execution>
+	</munit:test>
+	<munit:test name="get-rec-by-rollno-sub-flowTest" doc:id="30263118-423d-495c-950e-39076e353a0f" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock selectDB" doc:id="c7e5d63a-37cc-4748-80c7-678b5bce6863" processor="db:select">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="Select to get rec by roll no" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="5e57a618-6630-4141-b001-7ef594ace54f" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#[[&#10;  {&#10;    "rollno": "21EEE1012",&#10;    "studentname": "Babu",&#10;    "emailid": "bob1@example.com",&#10;    "university": "UnivA",&#10;    "college": "ColA",&#10;    "batchcode": "BATCH2025",&#10;    "branch": "EEE",&#10;    "semester": "2-1",&#10;    "grade": "B",&#10;    "finalresult": "Pass",&#10;    "sentnotification": "Y"&#10;  }&#10;]]' mediaType="application/json" encoding="UTF-8" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="e6c103c6-ea5d-48b0-9130-33b861611ff1" >
+				<munit:attributes value='#[{&#10;  "headers": {&#10;    "user-agent": "PostmanRuntime/7.49.0",&#10;    "accept": "*/*",&#10;    "postman-token": "a186a34e-a472-471e-8bef-139f65279676",&#10;    "host": "localhost:8083",&#10;    "accept-encoding": "gzip, deflate, br",&#10;    "connection": "keep-alive"&#10;  },&#10;  "clientCertificate": null,&#10;  "method": "GET",&#10;  "scheme": "http",&#10;  "queryParams": {&#10;    &#10;  },&#10;  "requestUri": "/api/records/21EEE1012",&#10;  "queryString": "",&#10;  "version": "HTTP/1.1",&#10;  "maskedRequestPath": "/records/21EEE1012",&#10;  "listenerPath": "/api/*",&#10;  "localAddress": "/127.0.0.1:8083",&#10;  "relativePath": "/api/records/21EEE1012",&#10;  "uriParams": {&#10;    "rollNo": "21EEE1012"&#10;  },&#10;  "rawRequestUri": "/api/records/21EEE1012",&#10;  "rawRequestPath": "/api/records/21EEE1012",&#10;  "remoteAddress": "/127.0.0.1:55822",&#10;  "requestPath": "/api/records/21EEE1012"&#10;}]' encoding="UTF-8" mediaType="application/json" />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to get-rec-by-rollno-sub-flow" doc:id="42667cab-3337-4aef-96fd-76c014b0b21e" name="get:\records\(rollNo):mule-neon-s-api-config"/>
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-records-sub-flowTest1" doc:id="05e74ec8-9c7d-4ddf-8179-2829bbd15926" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="api-kit" doc:id="75ccb8b7-653b-4e12-a803-92fe0a19d711" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#[{&#10;  "generatedKeys": {&#10;    &#10;  },&#10;  "affectedRows": 1&#10;}]' mediaType="application/json" encoding="UTF-8" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="b82a35e2-c0b1-4f47-b820-87029740eca0" >
+				<munit:payload value='#[{&#10;  "rollNo": "21EEE112",&#10;  "studentName": "Mahesh Babu",&#10;  "emailId": "bob1@example.com",&#10;  "university": "UnivA",&#10;  "college": "ColA",&#10;  "batchCode": "BATCH2025",&#10;  "branch": "EEE",&#10;  "semester": "2-1",&#10;  "grade": "B",&#10;  "finalResult": "Pass",&#10;  "sentNotification": "Y"&#10;}]' />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to post-records-sub-flow" doc:id="b60ca706-7aaf-426c-b8b6-9fa0b93c31c1" name="mule-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-records-sub-flowTest2" doc:id="51219e72-a3b5-425d-80fd-348e1d850fd4" description="Test" expectedErrorType="APIKIT:BAD_REQUEST">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error (APIKIT:BAD_REQUEST)" doc:id="8fbc7cea-018f-4794-b762-b62a7d1ab369" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#[{&#10;  "generatedKeys": {&#10;    &#10;  },&#10;  "affectedRows": 1&#10;}]' mediaType="application/json" encoding="UTF-8" />
+					<munit-tools:error typeId="APIKIT:BAD_REQUEST" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-records-sub-flow" doc:id="cfc6a57f-6a4c-4961-9615-e81ff89090db" name="mule-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-records-sub-flowTest3" doc:id="0135bc29-6fe7-4d31-bade-f0df4b8c9cde" description="Test" expectedErrorType="APIKIT:NOT_FOUND" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error (APIKIT:NOT_FOUND)" doc:id="ca0deb34-6296-4290-94b4-0fb05f6f8c01" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#[{&#10;  "generatedKeys": {&#10;    &#10;  },&#10;  "affectedRows": 1&#10;}]' mediaType="application/json" encoding="UTF-8" />
+					<munit-tools:error typeId="APIKIT:NOT_FOUND" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-records-sub-flow" doc:id="37888b04-e335-4ccc-b3df-5f2e8d39ca15" name="mule-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-records-sub-flowTest4" doc:id="53f72169-ef36-4f31-83b1-88886ebdb2e8" description="Test" expectedErrorType="APIKIT:METHOD_NOT_ALLOWED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error (APIKIT:METHOD_NOT_ALLOWED)" doc:id="7526c829-8fed-4608-927d-3e4820a3746f" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#[{&#10;  "generatedKeys": {&#10;    &#10;  },&#10;  "affectedRows": 1&#10;}]' mediaType="application/json" encoding="UTF-8" />
+					<munit-tools:error typeId="APIKIT:METHOD_NOT_ALLOWED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-records-sub-flow" doc:id="49a876f1-a6ff-46a0-895e-c51cfb52a4a6" name="mule-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-records-sub-flowTest5" doc:id="5a3defdc-d665-4a62-b3bf-b1591d225abb" description="Test" expectedErrorType="APIKIT:NOT_ACCEPTABLE" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error (APIKIT:NOT_ACCEPTABLE)" doc:id="711692ff-9961-43d5-bdc1-84275bcd0132" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#[{&#10;  "generatedKeys": {&#10;    &#10;  },&#10;  "affectedRows": 1&#10;}]' mediaType="application/json" encoding="UTF-8" />
+					<munit-tools:error typeId="APIKIT:NOT_ACCEPTABLE" />
+					
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-records-sub-flow" doc:id="e9e3faa1-332b-4022-9c63-ab86dee24fd9" name="mule-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-records-sub-flowTest6" doc:id="7e0a26cc-1a98-4fa3-9ddf-6efd5333ba4e" description="Test" expectedErrorType="APIKIT:UNSUPPORTED_MEDIA_TYPE" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error (APIKIT:UNSUPPORTED_MEDIA_TYPE)" doc:id="78163152-3608-4dc2-bcc4-f15f1527298b" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#[{&#10;  "generatedKeys": {&#10;    &#10;  },&#10;  "affectedRows": 1&#10;}]' mediaType="application/json" encoding="UTF-8" />
+					<munit-tools:error typeId="APIKIT:UNSUPPORTED_MEDIA_TYPE" />
+					
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-records-sub-flow" doc:id="9d69eb5e-6596-4e54-880e-59430b9c5b90" name="mule-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-records-sub-flowTest7" doc:id="0e412574-e6b2-45a0-a0d4-94910886a49e" description="Test" expectedErrorType="APIKIT:NOT_IMPLEMENTED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error (APIKIT:NOT_IMPLEMENTED)" doc:id="e338d7af-d330-4275-99e1-b4ea731a9a1e" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#[{&#10;  "generatedKeys": {&#10;    &#10;  },&#10;  "affectedRows": 1&#10;}]' mediaType="application/json" encoding="UTF-8" />
+					<munit-tools:error typeId="APIKIT:NOT_IMPLEMENTED" />
+					
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-records-sub-flow" doc:id="9a171bd0-9fcf-4be6-a69a-0c65b263283f" name="mule-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-records-sub-flowTest8" doc:id="7fdbe09c-8069-4437-9502-404de327ddd2" description="Test" expectedErrorType="DB:BAD_SQL_SYNTAX" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error (DB:BAD_SQL_SYNTAX)" doc:id="d31329f5-ae3d-4031-9f44-ce5e164ab618" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#[{&#10;  "generatedKeys": {&#10;    &#10;  },&#10;  "affectedRows": 1&#10;}]' mediaType="application/json" encoding="UTF-8" />
+					<munit-tools:error typeId="DB:BAD_SQL_SYNTAX" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-records-sub-flow" doc:id="bde29e2d-04dd-48e9-a6de-a9fcffba6226" name="mule-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-records-sub-flowTest9" doc:id="dd680093-4a4d-4941-9af8-1ef1863fe39c" description="Test" expectedErrorType="DB:CONNECTIVITY" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error (DB:CONNECTIVITY)" doc:id="0ede8007-904f-42bf-8f13-41d16c347d7c" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#[{&#10;  "generatedKeys": {&#10;    &#10;  },&#10;  "affectedRows": 1&#10;}]' mediaType="application/json" encoding="UTF-8" />
+					<munit-tools:error typeId="DB:CONNECTIVITY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-records-sub-flow" doc:id="f0160ff2-4c63-4846-89b9-a3ce16364ea1" name="mule-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-records-sub-flowTest10" doc:id="26b8c645-95e5-4b5b-8702-db14fb374311" description="Test" expectedErrorType="DB:QUERY_EXECUTION" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error (DB:QUERY_EXECUTION)" doc:id="a03524d7-ce58-432b-8763-2d6ab68304e7" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#[{&#10;  "generatedKeys": {&#10;    &#10;  },&#10;  "affectedRows": 1&#10;}]' mediaType="application/json" encoding="UTF-8" />
+					<munit-tools:error typeId="DB:QUERY_EXECUTION" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-records-sub-flow" doc:id="00f8c426-c090-408c-b06a-48f11b38b332" name="mule-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post-records-sub-flowTest11" doc:id="b64a0bf1-ee94-4f54-9d62-828c08896c4d" description="Test" expectedErrorType="ANY" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="error (ANY)" doc:id="ff1499b0-0959-4034-9110-b7f05bfc55f0" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="mule-neon-s-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#[{&#10;  "generatedKeys": {&#10;    &#10;  },&#10;  "affectedRows": 1&#10;}]' mediaType="application/json" encoding="UTF-8" />
+					<munit-tools:error typeId="ANY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to post-records-sub-flow" doc:id="601b62eb-f910-455c-93f9-e6634972a524" name="mule-neon-s-api-main" />
+		</munit:execution>
+	</munit:test>
+
+
+</mule>
