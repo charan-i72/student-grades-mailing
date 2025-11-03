@@ -1,0 +1,23 @@
+%dw 2.0
+
+type auto_404f1e63_d834_46e1_b559_cb1d5edde7f6_Input_Attributes = {|
+  clientCertificate?: {|
+    publicKey?: {|  |}, 
+    "type"?: String, 
+    encoded?: Binary
+  |}, 
+  headers: {|  |}, 
+  listenerPath: String, 
+  method: String, 
+  queryParams: {|  |}, 
+  queryString: String, 
+  relativePath: String, 
+  remoteAddress: String, 
+  requestPath: String, 
+  requestUri: String, 
+  scheme: String, 
+  uriParams: {| rollNo: String |}, 
+  version: String, 
+  localAddress: String
+|}
+

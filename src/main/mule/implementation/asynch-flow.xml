@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:sftp="http://www.mulesoft.org/schema/mule/sftp"
+	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:ftp="http://www.mulesoft.org/schema/mule/ftp" xmlns:file="http://www.mulesoft.org/schema/mule/file" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/file http://www.mulesoft.org/schema/mule/file/current/mule-file.xsd
+http://www.mulesoft.org/schema/mule/ftp http://www.mulesoft.org/schema/mule/ftp/current/mule-ftp.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/sftp http://www.mulesoft.org/schema/mule/sftp/current/mule-sftp.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<flow name="asynch-flowFlow" doc:id="a3c08ce6-4cb0-4afc-afa9-6bc6b2bee63d" >
+		<sftp:listener doc:name="On New or Updated File" doc:id="776118e8-7de4-4cf3-af44-7283b50445fa" config-ref="SFTP_Config" directory="/input">
+			<scheduling-strategy >
+				<fixed-frequency frequency="30" timeUnit="MINUTES"/>
+			</scheduling-strategy>
+		</sftp:listener>
+		<logger level="INFO" doc:name="file accessing started" doc:id="428ffe5e-31c7-4d5b-b580-9278ea2231e4" message='"file accessing started"'/>
+		<ee:transform doc:name="coverting the data to json" doc:id="ad1e04f8-c116-4caa-aa1c-87f0a4ef8051" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<set-variable value="student_results_example 3.xlsx" doc:name="storing the fileName" doc:id="f960b3ca-0f90-4e90-9e9a-cf028d781f1f" variableName="fileName"/>
+		<foreach doc:name="For Each" doc:id="b74c6a5a-89bf-4f77-96fa-d6b50f8dc9a8" collection="#[payload.students]">
+			<set-variable value="#[payload]" doc:name="storing each student data as varaible" doc:id="91b1a20c-a5eb-4c4c-b5a9-8cc283df7aea" variableName="studentDetails"/>
+			<ee:transform doc:name="performing all the req validations" doc:id="baf84436-ee7d-4c14-b43b-7a8bd350a68a" >
+				<ee:message >
+					<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+
+var validBranches = ["CSE", "EEE", "IT", "ECE", "EIE"]
+var validSemesters = ["1-1","1-2","2-1","2-2","3-1","3-2","4-1","4-2"]
+var validGrades = ["A","B","C","D","E"]
+
+var isValid =
+    (validBranches contains payload.Branch) and
+    (validSemesters contains payload.Semester) and
+    (validGrades contains payload.Grade) and
+    (
+        ((["A","B","C"] contains payload.Grade) and (payload.FinalResult == "Pass")) or
+        ((["D","E"] contains payload.Grade) and (payload.FinalResult == "Fail"))
+    )
+
+---
+payload ++ { status: if (isValid) "Success" else "Failure" }]]></ee:set-payload>
+				</ee:message>
+			</ee:transform>
+			<choice doc:name="Choice to perform validation" doc:id="80b46430-5991-47bd-a79f-072ad9b65f68" >
+				<when expression='#[payload.status == "Success"]'>
+					<logger level="INFO" doc:name="validation passed" doc:id="db24442c-28c8-4e36-b4eb-84912193fae1" message='#["Validation passed":payload.StudentName]'/>
+					<ee:transform doc:name="payload to send Email" doc:id="348c1c5c-0811-4b2c-ad2d-f923a62c3e3b">
+						<ee:message>
+							<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+    rollNo: vars.studentDetails.RollNo,
+    studentName: vars.studentDetails.StudentName,
+    emailId: vars.studentDetails.EmailId,
+    branch: vars.studentDetails.Branch,
+    semester: vars.studentDetails.Semester,
+    grade: vars.studentDetails.Grade,
+    finalResult: vars.studentDetails.FinalResult,
+    subject: "Result_" ++ vars.studentDetails.StudentName ++ "_" ++ vars.studentDetails.RollNo,
+    htmlBody: 
+        "<html><body><h3>Dear " ++ vars.studentDetails.StudentName ++ ",</h3>" ++
+        "<p>Your academic results are as follows:</p>" ++
+        "<table border='1' cellpadding='6' cellspacing='0'>" ++
+        "<tr><th>Roll No</th><th>Student Name</th><th>Branch</th><th>Semester</th><th>Grade</th><th>Final Result</th></tr>" ++
+        "<tr><td>" ++ vars.studentDetails.RollNo ++ "</td><td>" ++ vars.studentDetails.StudentName ++ "</td><td>" ++ vars.studentDetails.Branch ++ "</td><td>" ++ vars.studentDetails.Semester ++ "</td><td>" ++ vars.studentDetails.Grade ++ "</td><td>" ++ vars.studentDetails.FinalResult ++ "</td></tr></table><p>Regards,<br/>Examination Cell</p></body></html>"
+}]]></ee:set-payload>
+						</ee:message>
+					</ee:transform>
+					<logger level="INFO" doc:name="calling to system api to send mail" doc:id="9e4f3e26-e84a-45fe-90a1-469d1a9ef6bd" message='"calling to system api to send mail "'/>
+					<http:request method="POST" doc:name="Request to system api for sending mail" doc:id="32d076b1-5a7a-43ba-96d7-3331561ffedb" config-ref="HTTP_Request_configuration_email_cloud" path="/api/send" responseTimeout="#[500000]">
+						<http:headers ><![CDATA[#[output application/java
+---
+{
+	"client_secret" : "7c28F56d60e84fAD9ba33C0CD43C5643",
+	"client_id" : "63587392b79249629e88f7e01b9c7174"
+}]]]></http:headers>
+					</http:request>
+					<logger level="INFO" doc:name="mail has successfully sent" doc:id="86821f32-2c14-467f-9fd6-73f3841d9ba0" message='"mail has successfully sent"'/>
+					<ee:transform doc:name="payload to send to DB system api" doc:id="8e743d1b-1ec3-438c-abae-998879eaff9a">
+						<ee:message>
+							<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+    rollNo: vars.studentDetails.RollNo,
+    studentName: vars.studentDetails.StudentName,
+    emailId: vars.studentDetails.EmailId,
+    university: vars.studentDetails.University,
+    college: vars.studentDetails.College,
+    batchCode: vars.studentDetails.BatchCode,
+    branch: vars.studentDetails.Branch,
+    semester: vars.studentDetails.Semester,
+    grade: vars.studentDetails.Grade,
+    finalResult: vars.studentDetails.FinalResult,
+    sentNotification: vars.studentDetails.sentNotification default "Y"
+}]]></ee:set-payload>
+						</ee:message>
+					</ee:transform>
+					<logger level="INFO" doc:name="calling to system api to insert into DB" doc:id="bb98c35e-d6ff-4029-9877-9415057b4465" message='"calling to system api to insert into DB "'/>
+					<http:request method="POST" doc:name="Request to system api for inserting into DB" doc:id="b1ea9584-821e-430c-909f-9800b3b00f90" config-ref="HTTP_Request_configuration_db_cloud" path="/api/records" responseTimeout="#[500000]">
+						<http:headers ><![CDATA[#[output application/java
+---
+{
+	"client_secret" : "Ed7030ab4AeA430Eb5Af03DE640e7540",
+	"client_id" : "aa7af04adb9748a3b0642b2c8cd0153e"
+}]]]></http:headers>
+					</http:request>
+					<logger level="INFO" doc:name="successfully inserted into DB" doc:id="7e13c2df-cb65-499c-a97a-0f985eac18e8" message='"successfully inserted into DB"'/>
+				</when>
+				<otherwise >
+					<logger level="INFO" doc:name="validation failed" doc:id="34603ed4-d9b0-4165-9754-49a002165726" message='#["Validation failed":payload.StudentName]'/>
+					<ee:transform doc:name="payload to send to DB" doc:id="5eb5fbcc-23eb-4857-8b9a-116cd7cbd3b7" >
+						<ee:message >
+							<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+    rollNo: vars.studentDetails.RollNo,
+    studentName: vars.studentDetails.StudentName,
+    emailId: vars.studentDetails.EmailId,
+    university: vars.studentDetails.University,
+    college: vars.studentDetails.College,
+    batchCode: vars.studentDetails.BatchCode,
+    branch: vars.studentDetails.Branch,
+    semester: vars.studentDetails.Semester,
+    grade: vars.studentDetails.Grade,
+    finalResult: vars.studentDetails.FinalResult,
+    sentNotification: if (payload.status == "Success") "Y" else "N"
+}]]></ee:set-payload>
+						</ee:message>
+					</ee:transform>
+					<logger level="INFO" doc:name="calling to system api to insert into DB" doc:id="f5d106bc-c3bd-43fb-8c9e-fa9bd015dd8d" message='"calling to system api to insert into DB "' />
+					<http:request method="POST" doc:name="Request to system api for inserting into Db" doc:id="ef8f0e00-51c5-47b5-8034-a389035573bd" config-ref="HTTP_Request_configuration_db_cloud" path="/api/records" responseTimeout="#[500000]">
+						<http:headers ><![CDATA[#[output application/java
+---
+{
+	"client_secret" : "Ed7030ab4AeA430Eb5Af03DE640e7540",
+	"client_id" : "aa7af04adb9748a3b0642b2c8cd0153e"
+}]]]></http:headers>
+					</http:request>
+					<logger level="INFO" doc:name="successfully inserted into DB" doc:id="e3733a5b-ca6f-4361-bdca-c0b154803b71" message='"successfully inserted into DB"' />
+				</otherwise>
+			</choice>
+		</foreach>
+		<sftp:move doc:name="archiving to new folder" doc:id="d4364de3-ea05-4be5-a42f-2161bcb3f94e" config-ref="SFTP_Config" sourcePath="#[attributes.path]" targetPath="/archive" renameTo='#[vars.fileName ++ "_" ++ (now() as String {format: "yyyyMMdd_HHmmss"})]' />
+		<logger level="INFO" doc:name="file succesfully archived and flow ended" doc:id="d7bbba0c-8745-4551-8e68-cb13a6eb4a7b" message='"file succesfully archived and flow ended"'/>
+	</flow>
+</mule>

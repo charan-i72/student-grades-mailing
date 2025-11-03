@@ -1,0 +1,11 @@
+%dw 2.0
+
+type auto_404f1e63_d834_46e1_b559_cb1d5edde7f6_Input_Payload = {
+  emailSent: Boolean, 
+  studentName: String, 
+  sentTimestamp?: String, 
+  rollNo: String, 
+  status: String, 
+  _?: Any
+}
+

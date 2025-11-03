@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="get-track-by-rollno-sub-flow" doc:id="404f1e63-d834-46e1-b559-cb1d5edde7f6" >
+		<logger level="INFO" doc:name="sub-flow started" doc:id="0a50680c-faee-428e-b179-0b8e89a2288b" message='sub-flow "get-track-by-rollno-sub-flow" started'/>
+		<http:request method="GET" doc:name="Request to system api for tracking" doc:id="d28f61a5-e12c-42f4-853c-ebe559893797" config-ref="HTTP_Request_configuration_db_cloud" path="/api/records/{rollNo}" responseTimeout="#[500000]">
+			<http:headers ><![CDATA[#[output application/java
+---
+{
+	"client_secret" : "Ed7030ab4AeA430Eb5Af03DE640e7540",
+	"client_id" : "aa7af04adb9748a3b0642b2c8cd0153e"
+}]]]></http:headers>
+			<http:uri-params ><![CDATA[#[{
+	rollNo: attributes.uriParams.rollNo
+}]]]></http:uri-params>
+		</http:request>
+		<ee:transform doc:name="final payload" doc:id="3963bb2d-772b-4594-aa7e-b010bc6a8e4e" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+    rollNo: payload.rollno,
+    studentName: payload.studentname,
+    emailId: payload.emailid,
+    branch: payload.branch,
+    semester: payload.semester,
+    grade: payload.grade,
+    finalResult: payload.finalresult,
+    sentNotification: payload.sentnotification
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="sub-flow ended" doc:id="a387520e-d64c-414c-ad9d-593cc95d4987" message='sub-flow "get-track-by-rollno-sub-flow" ended' />
+	</sub-flow>
+</mule>
